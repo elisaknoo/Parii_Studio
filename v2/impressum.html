@@ -108,6 +108,8 @@ a:hover>.ar-u{transform:translateY(-2px)}
 .cta span{line-height:1;transition:transform .25s}
 .cta:hover{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
 .cta:hover span{transform:translate(3px,-3px)}
+.micro .msep{font-style:normal}
+.micro .mbr{display:none}
 .micro{position:absolute;top:100%;left:0;right:0;margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.85);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.slide,.slide img{transition:opacity .6s}.slide img{transform:none}}
 
@@ -399,7 +401,16 @@ textarea{min-height:110px;resize:vertical}
  .btns .cta{order:0}
 }
 @media (max-width:600px){
+ :root{--label:#6E7262;--body:#5F6357}
+ body{font-weight:400}
  .btns .ghostbtn{display:none}
+ .hero .desc{display:none}
+ .hero:before{background:linear-gradient(0deg,rgba(18,20,17,.86) 0%,rgba(18,20,17,.62) 32%,rgba(18,20,17,.2) 60%,rgba(18,20,17,0) 78%)}
+ .hero .sub,.hero .hl,.hero .micro{text-shadow:0 1px 18px rgba(0,0,0,.35)}
+ .hl .l1,.hl .l2{white-space:nowrap}
+ .hero .micro{font-size:11px;line-height:1.7;color:#fff}
+ .micro .msep{display:none}
+ .micro .mbr{display:inline}
  .itrack a{height:300px}
  .sfoot .ftop{grid-template-columns:1fr}
  .contact .info{grid-template-columns:1fr;gap:20px}

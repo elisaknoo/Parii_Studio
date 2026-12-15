@@ -108,6 +108,8 @@ a:hover>.ar-u{transform:translateY(-2px)}
 .cta span{line-height:1;transition:transform .25s}
 .cta:hover{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
 .cta:hover span{transform:translate(3px,-3px)}
+.micro .msep{font-style:normal}
+.micro .mbr{display:none}
 .micro{position:absolute;top:100%;left:0;right:0;margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.85);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.slide,.slide img{transition:opacity .6s}.slide img{transform:none}}
 
@@ -399,7 +401,16 @@ textarea{min-height:110px;resize:vertical}
  .btns .cta{order:0}
 }
 @media (max-width:600px){
+ :root{--label:#6E7262;--body:#5F6357}
+ body{font-weight:400}
  .btns .ghostbtn{display:none}
+ .hero .desc{display:none}
+ .hero:before{background:linear-gradient(0deg,rgba(18,20,17,.86) 0%,rgba(18,20,17,.62) 32%,rgba(18,20,17,.2) 60%,rgba(18,20,17,0) 78%)}
+ .hero .sub,.hero .hl,.hero .micro{text-shadow:0 1px 18px rgba(0,0,0,.35)}
+ .hl .l1,.hl .l2{white-space:nowrap}
+ .hero .micro{font-size:11px;line-height:1.7;color:#fff}
+ .micro .msep{display:none}
+ .micro .mbr{display:inline}
  .itrack a{height:300px}
  .sfoot .ftop{grid-template-columns:1fr}
  .contact .info{grid-template-columns:1fr;gap:20px}
@@ -543,7 +554,7 @@ textarea{min-height:110px;resize:vertical}
      <a href="#galerie" class="ghostbtn">Bilder ansehen</a>
      <a href="#anfrage" class="cta">Verfügbarkeit anfragen <span class="ar" aria-hidden="true"></span></a>
     </div>
-    <div class="micro"><span>Unverbindlich · Antwort innerhalb von 24 Stunden</span></div>
+    <div class="micro"><span>Unverbindlich<i class="msep"> · </i><br class="mbr">Antwort innerhalb von 24 Stunden</span></div>
    </div>
   </div>
  </div>
@@ -722,6 +733,14 @@ textarea{min-height:110px;resize:vertical}
 <script>
 (()=>{const nav=document.getElementById('nav'),hero=document.getElementById('top');
 const onScroll=()=>nav.classList.toggle('solid',window.scrollY>hero.offsetHeight-110);addEventListener('scroll',onScroll,{passive:true});onScroll()})();
+(()=>{const hl=document.querySelector('.hero .hl');if(!hl)return;
+const sl=[...document.querySelectorAll('.hero .slide')].map(s=>s.dataset.hl).filter(Boolean);if(!sl.length)sl.push(hl.innerHTML);
+const meas=hl.cloneNode(false);meas.removeAttribute('id');meas.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0;width:auto;white-space:nowrap';
+const fit=()=>{hl.style.fontSize='';if(innerWidth>600)return;const avail=hl.parentElement.clientWidth;document.body.appendChild(meas);
+ meas.style.fontSize=getComputedStyle(hl).fontSize;let mx=0;
+ sl.forEach(h=>{meas.innerHTML=h;meas.querySelectorAll('span').forEach(sp=>{sp.style.display='inline-block';mx=Math.max(mx,sp.getBoundingClientRect().width)})});
+ meas.remove();if(mx>avail){hl.style.fontSize=(parseFloat(getComputedStyle(hl).fontSize)*avail/mx*0.98)+'px'}};
+addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);fit()})();
 (()=>{const m=document.querySelector('.micro'),b=document.querySelector('.btns');
 const fit=()=>{if(getComputedStyle(m).position!=='absolute'){m.style.letterSpacing='';return}m.style.letterSpacing='0px';const s=m.firstElementChild,w=s.getBoundingClientRect().width,n=s.textContent.length;m.style.letterSpacing=Math.max(0,(b.getBoundingClientRect().width-w)/(n-1))+'px';m.style.marginRight='-'+m.style.letterSpacing};
 addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);fit()})();
