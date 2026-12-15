@@ -463,6 +463,11 @@ textarea{min-height:110px;resize:vertical}
  .sfoot .fcol ul{gap:10px}
  .sfoot .fbot{margin-top:40px}
  .mobbr{display:inline}
+ /* Headline + Einleitungstext: eng gekoppelt */
+ .areas .head{gap:8px}
+ .areas .head p,.faq .left p,.contact .lead2{line-height:1.5}
+ .faq .left p{margin:8px 0 24px}
+ .contact .lead2{margin-top:8px}
  /* Anfrage-Formular mobil: kompakt */
  .contact form{grid-template-columns:1fr 1fr;gap:20px 16px}
  .contact form label{margin-bottom:6px;font-size:10px}
@@ -493,6 +498,24 @@ textarea{min-height:110px;resize:vertical}
  .steps2 .step p{grid-column:1/-1;margin-top:10px}
 }
 
+/* Veröffentlichungen */
+.press .wrap{display:grid;grid-template-columns:5fr 7fr;gap:96px;align-items:center}
+.press .ptext p{color:var(--body);font-size:17px;margin-top:24px;max-width:440px}
+.plogos{display:flex;gap:14px;align-items:center;margin-top:32px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.plogos i{font-style:normal;color:var(--label)}
+.pimgs{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+.pimgs .pcol{display:grid;gap:16px}
+.pimgs figure{margin:0}
+.pimgs img{width:100%;height:auto;box-shadow:0 1px 2px rgba(30,32,28,.08),0 14px 34px rgba(30,32,28,.12)}
+.pimgs figcaption{margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--label)}
+@media (max-width:900px){.press .wrap{grid-template-columns:1fr;gap:40px}}
+@media (max-width:600px){
+ .press{padding:64px 0}
+ .press .ptext p{margin-top:8px;line-height:1.5}
+ .plogos{margin-top:20px;font-size:11px}
+ .pimgs,.pimgs .pcol{gap:10px}
+ .pimgs figcaption{font-size:9px;margin-top:6px;letter-spacing:.12em}
+}
 /* Sprungziele nicht unter der fixen Navigation */
 main [id],body>section[id],body>header[id]{scroll-margin-top:88px}
 @media (max-width:900px){main [id],body>section[id],body>header[id]{scroll-margin-top:74px}}
