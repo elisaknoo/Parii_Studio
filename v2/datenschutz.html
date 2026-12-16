@@ -294,13 +294,14 @@ textarea{min-height:110px;resize:vertical}
 /* Instagram */
 .insta{padding:110px 0 130px}
 .insta .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px}
-.iloop{display:flex;overflow:hidden;gap:12px}
-.itrack{display:flex;gap:12px;flex:0 0 auto;animation:iloop 100s linear infinite}
-.iloop:hover .itrack{animation-play-state:paused}
+.iloop{display:flex;overflow:hidden}
+.itrack{display:flex;gap:12px;padding-right:12px;flex:0 0 auto;transform:translate3d(0,0,0);will-change:transform;-webkit-animation:iloop 100s linear infinite;animation:iloop 100s linear infinite}
+@media (hover:hover){.iloop:hover .itrack{animation-play-state:paused}}
 .itrack a{flex:0 0 auto;height:clamp(340px,30vw,560px);aspect-ratio:4/5;overflow:hidden}
 .itrack img{transition:transform .8s ease,opacity .3s}
 .itrack a:hover img{transform:scale(1.04);opacity:.88}
-@keyframes iloop{to{transform:translateX(calc(-100% - 12px))}}
+@-webkit-keyframes iloop{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(-100%,0,0)}}
+@keyframes iloop{from{transform:translate3d(0,0,0)}to{transform:translate3d(-100%,0,0)}}
 @media (prefers-reduced-motion:reduce){.itrack{animation:none}.iloop{overflow-x:auto}}
 
 /* Abschluss + Footer */
@@ -431,6 +432,7 @@ textarea{min-height:110px;resize:vertical}
  .micro .msep{display:none}
  .micro .mbr{display:inline}
  .itrack a{height:300px}
+ .itrack{-webkit-animation-duration:60s;animation-duration:60s}
  .contact .sendrow{flex-wrap:wrap}
  .offer{padding:34px 26px 30px}
  .steps2 .n{font-size:24px;line-height:1.2}
