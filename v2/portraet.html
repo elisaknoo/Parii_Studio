@@ -523,6 +523,15 @@ textarea{min-height:110px;resize:vertical}
 .pimgs figure{margin:0}
 .pimgs img{width:100%;height:auto;box-shadow:0 1px 2px rgba(30,32,28,.08),0 14px 34px rgba(30,32,28,.12)}
 .pimgs figcaption{margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--label)}
+.press .pmore{grid-column:1/-1;display:flex;overflow:hidden;margin-top:-40px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+.press .ptrack{display:flex;gap:16px;padding-right:16px;flex:0 0 auto;transform:translate3d(0,0,0);will-change:transform;-webkit-animation:iloop 70s linear infinite;animation:iloop 70s linear infinite}
+@media (hover:hover){.press .pmore:hover .ptrack{animation-play-state:paused}}
+.press .ptrack figure{margin:0;flex:0 0 auto;width:clamp(180px,15vw,240px);aspect-ratio:3/4;overflow:hidden;background:var(--sand)}
+.press .ptrack img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+@media (hover:hover){.press .ptrack figure:hover img{transform:scale(1.04)}}
+@media (max-width:900px){.press .pmore{margin-top:0}}
+@media (max-width:600px){.press .ptrack{gap:10px;padding-right:10px;-webkit-animation-duration:50s;animation-duration:50s}.press .ptrack figure{width:150px}}
+@media (prefers-reduced-motion:reduce){.press .ptrack{animation:none}.press .pmore{overflow-x:auto}}
 @media (max-width:900px){.press .wrap{grid-template-columns:1fr;gap:40px}}
 @media (max-width:600px){
  .press{padding:64px 0}
@@ -901,8 +910,7 @@ main [id],body>section[id],body>header[id]{scroll-margin-top:88px}
    <div>
     <div class="kicker rv">Inklusive</div>
     <h2 class="h2 rv">Was dich <em>erwartet</em></h2>
-    <div class="price rv"><span class="ab">ab</span> 399 €<small></small></div>
-    <p class="vat rv">Endpreis. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
+    <div class="price rv"><span class="ab">ab</span> 399 €<small>inkl. MwSt.</small></div>
     <a href="#anfrage" class="darkbtn rv">Termin anfragen <span class="ar" aria-hidden="true"></span></a>
    </div>
    <ul class="rv">
@@ -925,7 +933,7 @@ main [id],body>section[id],body>header[id]{scroll-margin-top:88px}
   <div class="rv">
    <details open><summary>Ich war noch nie bei einem Shooting. Geht das trotzdem?<i></i></summary><p>Auf jeden Fall, so geht es den meisten. Ich zeige dir Schritt für Schritt, wie du stehen und dich bewegen kannst. Übrigens: Einige Frauen, die vorher noch nie vor der Kamera standen, sind am Ende sogar im Magazin gelandet.</p></details>
    <details><summary>Was ziehe ich an?<i></i></summary><p>Die Outfits stimmen wir vorab gemeinsam ab. Schlichte Schnitte und ruhige Farben wirken auf den Bildern am schönsten.</p></details>
-   <details><summary>Kann ich die Bilder auch für mein Business nutzen?<i></i></summary><p>Ja, viele nutzen ihre Porträts für die eigene Website, Social Media oder Bewerbungen. Sag mir vorab kurz, wofür du sie brauchst.</p></details>
+   <details><summary>Kann ich die Bilder auch für mein Business nutzen?<i></i></summary><p>Die Porträt-Shootings sind für dich privat gedacht. Hier geht es nicht um Business-Fotos, sondern um dich und die Liebe zu dir selbst. Business-Shootings sind eine eigene Leistung und nicht im Porträt-Shooting enthalten.</p></details>
    <details><summary>Wann bekomme ich meine Bilder?<i></i></summary><p>Innerhalb von zwei Wochen in einer Online-Galerie, in der du alle Bilder ansehen und herunterladen kannst.</p></details>
    <details><summary>Kann ich weitere Bilder dazubekommen?<i></i></summary><p>Ja, jedes weitere bearbeitete Bild kostet 35 €.</p></details>
   </div>
@@ -977,7 +985,7 @@ main [id],body>section[id],body>header[id]{scroll-margin-top:88px}
   </div>
   <div class="fbot">
    <div>© 2026 Parii Studio · Julija Schubert</div>
-   <ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul>
+   <ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="agb.html">AGB</a></li></ul>
    <div class="fright"><span class="credit">Design &amp; Website: Elisabeth Knol</span></div>
   </div>
  </div>
@@ -1043,7 +1051,7 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){b.cla
 </script>
 <script>
 (()=>{const lb=document.getElementById('lb'),g=document.getElementById('lbgrid'),x=document.getElementById('lbx'),cta=document.getElementById('lbcta');if(!lb)return;let last=null;
-const D={mb:['Milana &amp; <em>Berthold</em>','Zwischen Kronleuchtern, Stuck und ganz viel Nähe.'],so:['Sommer <em>im Grünen</em>','Spitze, Schleier und ein Garten voller Licht.'],lm:['Leise <em>Momente</em>','Ein Tag mit viel Gefühl und kleinen Blicken.']};
+const D={mb:['Milana &amp; <em>Berthold</em>','Zwischen Kronleuchtern, Stuck und ganz viel Nähe.'],so:['Kimberly &amp; <em>Mario</em>','Spitze, Schleier und ein Garten voller Licht.'],lm:['Louisa &amp; <em>Oliver</em>','Ein Tag mit viel Gefühl und kleinen Blicken.']};
 const open=(k,from)=>{last=from;document.getElementById('lbt').innerHTML=D[k][0];document.getElementById('lbp').textContent=D[k][1];g.innerHTML='';g.appendChild(document.getElementById('st-'+k).content.cloneNode(true));[...g.children].forEach((f,i)=>f.style.setProperty('--d',(0.35+i*0.06)+'s'));lb.scrollTop=0;lb.setAttribute('aria-hidden','false');document.body.classList.add('lbopen');requestAnimationFrame(()=>requestAnimationFrame(()=>lb.classList.add('open')));setTimeout(()=>x.focus({preventScroll:true}),400)};
 const close=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.classList.remove('lbopen');if(last)last.focus({preventScroll:true})};
 document.querySelectorAll('.scard[data-s]').forEach(c=>c.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(c.dataset.s,c)}));
