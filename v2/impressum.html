@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Impressum – Parii Studio | Julija Schubert</title>
 <meta name="description" content="Impressum von Parii Studio Photography, Julija Schubert, Bremen.">
-<meta name="robots" content="noindex, follow">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,600&family=Jost:wght@200;300;400&family=IBM+Plex+Mono:wght@400;600&family=Parisienne&display=swap" rel="stylesheet">
@@ -225,6 +226,20 @@ body.lbopen{overflow:hidden}
 .offer li{padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--body)}
 .offer .darkbtn{align-self:flex-start}
 .offers .offer .darkbtn{align-self:stretch;justify-content:space-between;white-space:nowrap;font-size:11px;letter-spacing:.1em;padding:16px 18px}
+/* Angebote: Hover-Mikroanimation */
+.offers .offer{position:relative;cursor:pointer;translate:0 0;box-shadow:0 0 0 rgba(59,64,56,0);transition:opacity 1s ease,transform 1s ease,translate .5s cubic-bezier(.22,.61,.36,1),box-shadow .5s cubic-bezier(.22,.61,.36,1)}
+.offers .offer::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--olive);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.offers .offer h3{transition:color .4s ease}
+.offers .offer li{transition:border-color .4s ease}
+@media (hover:hover){
+ .offers .offer:hover{translate:0 -8px;box-shadow:0 2px 4px rgba(59,64,56,.04),0 26px 50px -18px rgba(59,64,56,.22)}
+ .offers .offer:hover::before{transform:scaleX(1)}
+ .offers .offer:hover h3{color:var(--olive)}
+ .offers .offer:hover .darkbtn{background:var(--ink);color:var(--ivory)}
+ .offers .offer:hover .darkbtn>.ar{transform:translate(2px,-2px)}
+}
+.offers .offer:active{translate:0 -2px;transition-duration:.15s}
+@media (prefers-reduced-motion:reduce){.offers .offer,.offers .offer::before{transition:none}.offers .offer:hover{translate:none}}
 
 /* Ablauf */
 .steps2 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:70px}
@@ -236,12 +251,9 @@ body.lbopen{overflow:hidden}
 
 /* Stimmen */
 .voices{background:#fff}
-.voices .grid3{margin-top:64px;gap:48px}
 .vq{border-top:1px solid var(--line);padding-top:32px}
-.vq blockquote{font-family:var(--serif);font-style:italic;font-weight:300;font-size:28px;line-height:1.25;color:var(--ink)}
+.vq blockquote{font-family:var(--serif);font-style:italic;font-weight:300;font-size:28px;line-height:1.25;color:var(--ink);text-wrap:pretty}
 .vq .who{display:flex;align-items:center;gap:14px;margin-top:28px}
-.vq .who img{width:52px;height:52px;border-radius:50%;flex:0 0 auto}
-.vq .who span{font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--label);line-height:1.5}
 
 /* FAQ */
 .faq .wrap{display:grid;grid-template-columns:4fr 7fr;gap:96px}
@@ -389,7 +401,6 @@ textarea{min-height:110px;resize:vertical}
 @media (min-width:601px) and (max-width:900px){
  .wrap{padding:0 40px}
  .grid3,.cards4{grid-template-columns:1fr 1fr;gap:40px 28px}
- .voices .grid3 .vq:nth-child(3){grid-column:1/-1;max-width:50%}
  .intro .c1{width:62%}
  .intro .big{margin-left:24%;margin-top:-80px;font-size:clamp(38px,5.6vw,48px)}
  .intro .after{margin-left:24%;max-width:440px}
@@ -448,7 +459,6 @@ textarea{min-height:110px;resize:vertical}
  .steps2 .grid4{margin-top:32px;gap:32px 24px}
  .steps2 .step{padding-top:20px}
  .steps2 h3{margin:12px 0 8px}
- .voices .grid3{margin-top:32px;gap:24px}
  .vq{padding-top:24px}
  .vq .who{margin-top:20px}
  .faq .wrap{gap:32px}
@@ -500,6 +510,10 @@ textarea{min-height:110px;resize:vertical}
  .steps2 .step p{grid-column:1/-1;margin-top:10px}
 }
 
+/* Hero-Text am Desktop immer zweizeilig */
+@media (min-width:901px){.hero .desc{max-width:none}.hero .desc .dl{display:block;white-space:nowrap}}
+@media (min-width:901px) and (max-width:1180px){.cards4{grid-template-columns:1fr 1fr;gap:40px 28px}.areas .card:nth-child(2){margin-top:0}}
+@media (min-width:901px) and (max-width:1279px){.hero .row{flex-direction:column;align-items:flex-start;gap:32px}.hero .row .actions{margin-left:0}.hero .bottom{bottom:88px}}
 /* Veröffentlichungen */
 .press .wrap{display:grid;grid-template-columns:5fr 7fr;gap:96px;align-items:center}
 .press .ptext p{color:var(--body);font-size:17px;margin-top:24px;max-width:440px}
@@ -533,6 +547,60 @@ main [id],body>section[id],body>header[id]{scroll-margin-top:88px}
 @media (min-width:601px) and (max-width:900px){.stickycta{left:50%;right:auto;width:420px;margin-left:-210px}}
 @media (prefers-reduced-motion:reduce){.stickycta{transition:opacity .2s ease}}
 
+/* Kundenstimmen: Slider */
+.voices .vhead{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.vnav{display:flex;align-items:center;gap:10px;flex:0 0 auto;margin-right:-9px}
+.vbtn{width:44px;height:44px;border:0;border-radius:0;background:none;padding:0;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:color .25s,opacity .25s}
+.vbtn:hover{color:var(--olive)}
+.vbtn[disabled]{opacity:.25;pointer-events:none}
+.vbtn .ar{width:30px;height:30px;transition:transform .3s ease}
+.vbtn[data-d="-1"]:hover .ar{transform:translateX(-4px)!important}
+.vbtn[data-d="1"]:hover .ar{transform:translateX(4px)!important}
+.vbtn:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.ar-l{transform:none;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 10H1M6 5l-5 5 5 5'/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 10H1M6 5l-5 5 5 5'/%3E%3C/svg%3E")!important}
+.ar-r2{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 10h18M14 5l5 5-5 5'/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 10h18M14 5l5 5-5 5'/%3E%3C/svg%3E")!important}
+.vcount{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--label);min-width:44px;text-align:center}
+.vcount b{color:var(--ink);font-weight:400}
+.vtrack{display:flex;gap:48px;margin-top:64px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;align-items:flex-start;outline:none}
+.vtrack::-webkit-scrollbar{display:none}
+.vtrack .vq{flex:0 0 calc((100% - 96px)/3);scroll-snap-align:start;margin:0}
+.vq .vtext{font-family:var(--serif);font-style:italic;font-weight:300;font-size:24px;line-height:1.32;color:var(--ink);--lh:1.32em;max-height:calc(var(--lh)*6);overflow:hidden;transition:max-height .7s cubic-bezier(.22,.61,.36,1);-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 3.4em),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 3.4em),transparent)}
+.vq .vtext p+p{margin-top:.6em}
+.vq.open .vtext,.vq.fits .vtext{-webkit-mask-image:none;mask-image:none}
+.vq.fits .vtext{max-height:none}
+.vq.fits .vmore{display:none}
+.vmore{margin-top:20px;background:none;border:0;border-bottom:1px solid var(--line);padding:0 0 6px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);transition:border-color .25s}
+.vmore:hover{border-color:var(--ink)}
+.vmore i{width:9px;height:9px;position:relative;flex:0 0 auto}
+.vmore i:before,.vmore i:after{content:"";position:absolute;left:0;top:4px;width:9px;height:1px;background:currentColor;transition:transform .3s ease}
+.vmore i:after{transform:rotate(90deg)}
+.vq.open .vmore i:after{transform:rotate(0)}
+.vmore .c{display:none}.vq.open .vmore .o{display:none}.vq.open .vmore .c{display:inline}
+.vq .who{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:26px}
+.vq .who .nm{font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.vq .who .ct{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
+/* Name + Anlass über dem Text */
+.vtrack .vq .who{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 0 22px}
+.vtrack .vq .who .ct{display:inline-flex;align-items:center;gap:12px}
+.vtrack .vq .who .ct:before{content:"";width:18px;height:1px;background:var(--line)}
+.vtrack .vq .vmore{margin-top:22px}
+@media (max-width:1100px){.vtrack .vq{flex-basis:calc((100% - 48px)/2)}}
+@media (max-width:600px){
+ .voices .vhead{display:block}
+ .voices .wrap{display:flex;flex-direction:column}
+ .voices .vhead{display:contents}
+ .vtrack{order:2}
+ .vnav{order:3;margin-top:24px;gap:6px;margin-left:-9px;margin-right:0;align-self:flex-start}
+ .vtrack{gap:16px;margin-top:24px;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding:0 var(--pad);scroll-padding:0 var(--pad)}
+ .vtrack .vq{flex-basis:76%}
+ .vtrack{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+ .vq .vtext{font-size:20px;line-height:1.35;--lh:1.35em}
+ .vtrack .vq .who{margin:0 0 16px;flex-direction:column;align-items:flex-start;gap:4px}
+ .vtrack .vq .who .ct:before{display:none}
+ .vtrack .vq .vmore{margin-top:18px}
+}
+@media (prefers-reduced-motion:reduce){.vtrack{scroll-behavior:auto}.vq .vtext{transition:none}}
+
 /* ===== Rechtliche Seiten ===== */
 .legal{padding:190px 0 140px}
 .legal .wrap{max-width:none}
@@ -549,6 +617,13 @@ main [id],body>section[id],body>header[id]{scroll-margin-top:88px}
 .legal .stand{margin-top:54px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
 @media (max-width:900px){.legal{padding:130px 0 90px}.legal h2{font-size:26px;margin-top:42px}}
 </style>
+
+<!-- seo -->
+
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#FAF7F2">
+<!-- /seo -->
 </head>
 <body>
 
@@ -557,7 +632,7 @@ main [id],body>section[id],body>header[id]{scroll-margin-top:88px}
   <a href="index.html" class="slogo" aria-label="Parii Studio – Startseite"><span class="lg" role="img" aria-label="Parii Studio Photography"></span></a>
   <ul>
    <li class="dd"><a href="index.html#bereiche" aria-haspopup="true">Arbeiten<i aria-hidden="true"></i></a>
-    <ul class="sub"><li><a href="hochzeit.html">Hochzeit</a></li><li><a href="index.html#lb-babybauch">Babybauch</a></li><li><a href="index.html#lb-motherhood">Motherhood</a></li><li><a href="index.html#lb-portraets">Porträt</a></li></ul></li>
+    <ul class="sub"><li><a href="hochzeit.html">Hochzeit</a></li><li><a href="babybauch.html">Babybauch</a></li><li><a href="motherhood.html">Motherhood</a></li><li><a href="portraet.html">Porträt</a></li></ul></li>
    <li><a href="index.html#julija">Über Julija</a></li>
    <li><a href="index.html#angebote">Preise</a></li>
    <li><a href="index.html#faq">FAQ</a></li>
@@ -572,9 +647,9 @@ main [id],body>section[id],body>header[id]{scroll-margin-top:88px}
  <div class="mk">Arbeiten</div>
  <ul>
   <li><a href="hochzeit.html">Hochzeit</a></li>
-  <li><a href="index.html#lb-babybauch">Babybauch</a></li>
-  <li><a href="index.html#lb-motherhood">Motherhood</a></li>
-  <li><a href="index.html#lb-portraets">Porträt</a></li>
+  <li><a href="babybauch.html">Babybauch</a></li>
+  <li><a href="motherhood.html">Motherhood</a></li>
+  <li><a href="portraet.html">Porträt</a></li>
  </ul>
  <div class="mk gap">Mehr</div>
  <ul>
@@ -598,9 +673,6 @@ main [id],body>section[id],body>header[id]{scroll-margin-top:88px}
 <h2>Kontakt</h2>
 <p>Telefon: <a href="tel:+4915140309418">0151 40 30 94 18</a><br>E-Mail: <a href="mailto:info@parii-studio.de">info@parii-studio.de</a></p>
 
-<h2>Umsatzsteuer</h2>
-<p><mark class="lph">Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE …</mark><br><span class="hint">Nur angeben, falls vorhanden. Sonst diesen Abschnitt löschen.</span></p>
-
 <h2>Verbraucherstreitbeilegung</h2>
 <p>Ich bin nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
 
@@ -618,7 +690,7 @@ main [id],body>section[id],body>header[id]{scroll-margin-top:88px}
     <p>Fine-Art-Fotografie in Bremen und umzu.<br>Ruhig, nah und mit viel Gefühl.</p>
     <a href="index.html#anfrage" class="darkbtn">Termin anfragen <span class="ar" aria-hidden="true"></span></a>
    </div>
-   <div class="fcol" role="navigation" aria-label="Arbeiten"><div class="fh">Arbeiten</div><ul><li><a href="hochzeit.html">Hochzeit</a></li><li><a href="index.html#lb-babybauch">Babybauch</a></li><li><a href="index.html#lb-motherhood">Motherhood</a></li><li><a href="index.html#lb-portraets">Porträt</a></li></ul></div>
+   <div class="fcol" role="navigation" aria-label="Arbeiten"><div class="fh">Arbeiten</div><ul><li><a href="hochzeit.html">Hochzeit</a></li><li><a href="babybauch.html">Babybauch</a></li><li><a href="motherhood.html">Motherhood</a></li><li><a href="portraet.html">Porträt</a></li></ul></div>
    <div class="fcol" role="navigation" aria-label="Studio"><div class="fh">Studio</div><ul><li><a href="index.html#julija">Über Julija</a></li><li><a href="index.html#angebote">Preise</a></li><li><a href="index.html#faq">Fragen und Antworten</a></li><li><a href="index.html#anfrage">Anfrage</a></li></ul></div>
    <div class="fcol"><div class="fh">Kontakt</div><ul><li><a href="mailto:info@parii-studio.de">info@parii-studio.de</a></li><li><a href="tel:+4915140309418">0151 40 30 94 18</a></li><li><a href="https://www.instagram.com/parii_studio_photography/" target="_blank" rel="noopener">@parii_studio_photography</a></li><li>Bremen und umzu</li></ul></div>
   </div>
